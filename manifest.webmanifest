@@ -1,0 +1,9 @@
+{
+  "name": "RAFI FIT - Personal Fitness Tracker",
+  "short_name": "RAFI FIT",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "Personal workout, nutrition and body recomposition tracker"
+}

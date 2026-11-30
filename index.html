@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="RAFI FIT personal workout, nutrition and body recomposition tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<title>RAFI FIT</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f31;--panel2:#1a2940;--text:#f4f7fb;--muted:#a7b4c7;--line:#293950;--green:#43d18b;--blue:#69aaff;--orange:#ffbf69;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101b2c,#080e18);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:22px 18px 14px;max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:900;font-size:25px;letter-spacing:1.5px}.tag{color:var(--green);font-size:10px;font-weight:800;letter-spacing:1.4px}
+main{max-width:850px;margin:auto;padding:0 14px 40px}.hero{background:linear-gradient(135deg,#1c3550,#132238);border:1px solid #2d4967;border-radius:22px;padding:19px;margin-bottom:14px}
+h1{font-size:25px;margin:5px 0 4px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.stat{background:#0e1a2b;border-radius:14px;padding:12px}.stat b{font-size:22px;display:block}
+.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 13px;position:sticky;top:0;background:#0b1220;z-index:3}
+.tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 14px;border-radius:999px;font-weight:700}
+.tabs button.active{background:var(--green);border-color:var(--green);color:#082016}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin:10px 0}
+.card h2{font-size:18px;margin:0 0 10px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.metric{background:var(--panel2);border-radius:13px;padding:12px}.metric strong{font-size:21px;display:block}
+.progress{height:9px;background:#293950;border-radius:20px;overflow:hidden;margin:9px 0}.progress span{height:100%;display:block;background:var(--green);border-radius:20px}
+button,.btn{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;background:var(--green);color:#082016;font-weight:800}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+button:disabled{opacity:.4;cursor:not-allowed}
+select,input{width:100%;background:#0c1727;color:var(--text);border:1px solid var(--line);padding:12px;border-radius:11px;font:inherit}
+label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}
+.exercise{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}
+.exercise input[type=checkbox],.habit input{width:19px;height:19px;accent-color:var(--green);flex-shrink:0}
+.exercise .name{flex:1}.exercise small{display:block;color:var(--muted)}
+.pill{font-size:11px;padding:5px 8px;border-radius:20px;background:#183d32;color:#8ff0bc}
+.meal{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.meal:last-child{border:0}
+.meal .time{font-size:12px;color:var(--green);font-weight:800}.meal b{display:block}
+.habit{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.note{background:#182b40;border-left:3px solid var(--blue);padding:11px;border-radius:8px;color:#d9e7f7;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 10px}
+.hidden{display:none!important}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">RAFI FIT</div><div class="tag">YOUR PERSONAL FITNESS TRACKER</div></div><div class="pill">PHASE 01 · 12 WEEKS</div></header>
+<main>
+<section class="hero">
+  <div class="tag">BODY RECOMPOSITION</div>
+  <h1>Build strength. Lose fat.</h1>
+  <div class="muted">A practical 3-day beginner gym plan built around your active lifestyle.</div>
+  <div class="stats">
+    <div class="stat"><span class="small">DAILY CALORIES</span><b>2,300</b><span class="small">kcal target</span></div>
+    <div class="stat"><span class="small">PROTEIN</span><b>145 g</b><span class="small">daily target</span></div>
+    <div class="stat"><span class="small">GYM</span><b>3 days</b><span class="small">per week</span></div>
+    <div class="stat"><span class="small">SLEEP</span><b>7–9 h</b><span class="small">per night</span></div>
+  </div>
+</section>
+<nav class="tabs">
+<button class="active" data-tab="home">Overview</button><button data-tab="workout">Workout</button><button data-tab="nutrition">Nutrition</button><button data-tab="progress">Progress</button><button data-tab="habits">Habits</button>
+</nav>
+<section id="home" class="page">
+  <div class="card">
+    <div class="row"><h2>This week's workouts</h2><strong id="weekCount">0/3</strong></div>
+    <div class="progress"><span id="weekBar" style="width:0%"></span></div>
+    <div class="grid">
+      <div class="metric"><span class="small">CURRENT WEIGHT</span><strong id="homeWeight">73 kg</strong></div>
+      <div class="metric"><span class="small">12-WEEK DIRECTION</span><strong>70–71 kg*</strong></div>
+    </div>
+    <p class="small">*Illustrative direction, not a guaranteed result. Waist, strength and energy matter too.</p>
+  </div>
+  <div class="card">
+    <h2>Today's focus</h2><p id="todayFocus" class="muted">Choose your training day in the Workout tab.</p>
+    <button onclick="showTab('workout')">Open workout plan</button>
+  </div>
+  <div class="card">
+    <h2>Your starting profile</h2>
+    <div class="grid">
+      <div><span class="small">AGE</span><strong>26 years</strong></div><div><span class="small">HEIGHT</span><strong>164 cm</strong></div>
+      <div><span class="small">START WEIGHT</span><strong>73 kg</strong></div><div><span class="small">BMI</span><strong>27.1</strong></div>
+    </div>
+    <p class="small">BMI is a screening measure, not a direct measure of body fat or muscle.</p>
+  </div>
+</section>
+<section id="workout" class="page hidden">
+  <div class="card">
+    <h2>3-day full-body program</h2><p class="muted">Train on non-consecutive days, for example Monday, Wednesday and Friday. Tick each exercise after completing it.</p>
+    <label for="daySelect">Choose workout</label><select id="daySelect"><option value="A">Day A · Monday — Foundation</option><option value="B">Day B · Wednesday — Strength</option><option value="C">Day C · Friday — Development</option></select>
+    <div id="workoutList"></div>
+    <div class="row" style="margin-top:12px"><span id="exerciseCount" class="small">0 exercises completed</span><button class="secondary" id="resetDay">Reset this day</button></div>
+    <p class="note">Warm up 5 minutes. Use light, controlled weights and stop with 1–3 good repetitions left. Rest 60–120 seconds between sets. Ask a trainer to check your technique.</p>
+  </div>
+  <div class="card"><h2>Session timing</h2><div class="row"><span>Warm-up</span><b>5 min</b></div><div class="row"><span>Strength work</span><b>25–30 min</b></div><div class="row"><span>Easy cardio</span><b>5–8 min</b></div><div class="row"><span>Cool-down</span><b>2 min</b></div></div>
+</section>
+<section id="nutrition" class="page hidden">
+  <div class="card">
+    <h2>Daily nutrition targets</h2>
+    <div class="grid">
+      <div class="metric"><span class="small">CALORIES</span><strong>2,300 kcal</strong></div>
+      <div class="metric"><span class="small">PROTEIN</span><strong>145 g</strong></div>
+      <div class="metric"><span class="small">CARBS</span><strong>272 g</strong></div>
+      <div class="metric"><span class="small">FAT</span><strong>70 g</strong></div>
+    </div>
+    <p class="small">Macro totals are approximately 2,300 kcal. These are starting estimates; adjust based on 2–3 weeks of weight trends, waist and recovery.</p>
+  </div>
+  <div class="card"><h2>Sample Bangladesh-friendly meal plan</h2>
+    <div class="meal"><div class="time">BREAKFAST<br>7–8 AM</div><div><b>Eggs, roti & banana</b>2 whole eggs + 2 egg whites, 2 atta rotis, 1 banana.<div class="small">Approx. 30 g protein</div></div></div>
+    <div class="meal"><div class="time">SNACK<br>10:30 AM</div><div><b>Yogurt & chickpeas</b>200 g plain yogurt + 30 g roasted chickpeas.<div class="small">Approx. 14 g protein</div></div></div>
+    <div class="meal"><div class="time">LUNCH<br>1–2 PM</div><div><b>Rice, chicken, dal & vegetables</b>150 g cooked rice, 120 g cooked chicken, ½ bowl dal and vegetables.<div class="small">Approx. 45 g protein</div></div></div>
+    <div class="meal"><div class="time">PRE-WORKOUT</div><div><b>Banana & milk</b>1 banana + 250 ml milk.<div class="small">Approx. 9 g protein</div></div></div>
+    <div class="meal"><div class="time">DINNER<br>7:30–9 PM</div><div><b>Fish, rice & vegetables</b>150 g cooked fish, 100 g cooked rice and vegetables.<div class="small">Approx. 32 g protein</div></div></div>
+    <p class="note">Protein estimates vary with food type and cooked portion sizes. For vegetarian meals, substitute chicken/fish with tofu, soy chunks, paneer, eggs or dairy. Track portions and cooking oil for calorie accuracy.</p>
+  </div>
+  <div class="card"><h2>Hydration tracker</h2><div class="row"><span class="muted">Glasses of water today</span><b id="waterCount">0/8</b></div><div class="progress"><span id="waterBar" style="width:0%"></span></div><div class="row"><button class="secondary" id="waterMinus">−</button><button id="waterPlus">Add glass +</button></div><p class="small">A flexible starting guide: around 2.5–3 L daily, more if heat and sweating require it.</p></div>
+</section>
+<section id="progress" class="page hidden">
+  <div class="card"><h2>Body measurements</h2>
+    <label for="weightInput">Today's weight (kg)</label><input id="weightInput" type="number" min="30" max="250" step=".1" value="73">
+    <label for="waistInput">Waist measurement (cm)</label><input id="waistInput" type="number" min="40" max="200" step=".1" placeholder="Enter waist measurement">
+    <label for="dateInput">Measurement date</label><input id="dateInput" type="date">
+    <button style="width:100%;margin-top:12px" id="saveMeasurement">Save measurement</button>
+    <p class="small">Weigh in the morning, after using the bathroom and before breakfast. Compare weekly averages, not single readings.</p>
+  </div>
+  <div class="card"><h2>Measurement history</h2><div id="history"><p class="muted">No measurements saved yet.</p></div></div>
+  <div class="card"><h2>12-week milestones</h2>
+    <div class="row"><span>Weeks 1–4 · Foundation</span><b>Technique & consistency</b></div><hr style="border-color:var(--line)">
+    <div class="row"><span>Weeks 5–8 · Strength</span><b>Gradual progression</b></div><hr style="border-color:var(--line)">
+    <div class="row"><span>Weeks 9–12 · Recomposition</span><b>Review results</b></div>
+  </div>
+</section>
+<section id="habits" class="page hidden">
+  <div class="card"><div class="row"><h2>Weekly habits</h2><b id="habitCount">0/7</b></div><div class="progress"><span id="habitBar" style="width:0%"></span></div><div id="habitList"></div><button class="secondary" id="resetHabits" style="margin-top:12px">Reset weekly habits</button></div>
+  <div class="card"><h2>Training safety</h2><ul class="muted"><li>Learn technique before increasing weight.</li><li>Do not train the same muscles hard on consecutive days.</li><li>Stop if you feel sharp pain, dizziness or unusual discomfort.</li><li>Prioritize 7–9 hours of sleep.</li><li>Do not crash diet; recovery matters with an active job.</li></ul></div>
+</section>
+<footer>RAFI FIT · Personal fitness tracker · Data is saved on this device/browser.</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('rafifit_'+k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem('rafifit_'+k,JSON.stringify(v));
+const plans={
+ A:{title:'Day A · Foundation',items:[['Leg Press','2 × 12','90 sec'],['Chest Press Machine','2 × 12','90 sec'],['Lat Pulldown','2 × 12','90 sec'],['Seated Leg Curl','2 × 12','90 sec'],['Plank','2 × 20 sec','45 sec']]},
+ B:{title:'Day B · Strength',items:[['Goblet Squat','2 × 10','90 sec'],['Seated Cable Row','2 × 12','90 sec'],['Incline Chest Press Machine','2 × 12','90 sec'],['Dumbbell Romanian Deadlift','2 × 10','90 sec'],['Dead Bug','2 × 10','45 sec']]},
+ C:{title:'Day C · Development',items:[['Leg Press','2 × 12','90 sec'],['Machine Chest Fly','2 × 12','60 sec'],['Lat Pulldown','2 × 12','90 sec'],['Dumbbell Biceps Curl','2 × 12','60 sec'],['Cable Triceps Pushdown','2 × 12','60 sec'],['Plank','2 × 20 sec','45 sec']]}
+};
+let checks=read('checks',{A:[],B:[],C:[]}),habits=read('habits',[]),water=read('water',0),history=read('history',[]);
+function showTab(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
+window.showTab=showTab;
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function renderWorkout(){let d=$('#daySelect').value,p=plans[d],arr=checks[d]||[];$('#workoutList').innerHTML='<h3>'+p.title+'</h3>'+p.items.map((x,i)=>`<label class="exercise"><input type="checkbox" data-i="${i}" ${arr.includes(i)?'checked':''}><span class="name"><b>${x[0]}</b><small>${x[2]} rest</small></span><b>${x[1]}</b></label>`).join('');$('#workoutList').querySelectorAll('input').forEach(el=>el.addEventListener('change',()=>{let i=+el.dataset.i,a=checks[d]||[];checks[d]=el.checked?[...new Set([...a,i])]:a.filter(n=>n!==i);save('checks',checks);renderWorkout();renderWeek();}));$('#exerciseCount').textContent=arr.length+' / '+p.items.length+' exercises completed';}
+function renderWeek(){let count=['A','B','C'].filter(d=>(checks[d]||[]).length===plans[d].items.length).length;$('#weekCount').textContent=count+'/3';$('#weekBar').style.width=(count/3*100)+'%';$('#todayFocus').textContent=count===3?'All three workouts completed. Recover well and prepare for next week.':count+' of 3 full workouts completed this week.';}
+$('#daySelect').addEventListener('change',renderWorkout);$('#resetDay').addEventListener('click',()=>{checks[$('#daySelect').value]=[];save('checks',checks);renderWorkout();renderWeek();});
+function renderWater(){$('#waterCount').textContent=water+'/8';$('#waterBar').style.width=Math.min(100,water/8*100)+'%';save('water',water);}
+$('#waterPlus').addEventListener('click',()=>{water=Math.min(20,water+1);renderWater()});$('#waterMinus').addEventListener('click',()=>{water=Math.max(0,water-1);renderWater()});
+const habitNames=['Monday gym completed','Wednesday gym completed','Friday gym completed','Protein target achieved','Daily walking target achieved','Hydration target achieved','7–9 hours sleep'];
+function renderHabits(){$('#habitList').innerHTML=habitNames.map((h,i)=>`<label class="habit"><input type="checkbox" data-i="${i}" ${habits.includes(i)?'checked':''}><span>${h}</span></label>`).join('');$('#habitList').querySelectorAll('input').forEach(el=>el.addEventListener('change',()=>{let i=+el.dataset.i;habits=el.checked?[...new Set([...habits,i])]:habits.filter(x=>x!==i);save('habits',habits);renderHabits();}));$('#habitCount').textContent=habits.length+'/7';$('#habitBar').style.width=(habits.length/7*100)+'%';}
+$('#resetHabits').addEventListener('click',()=>{habits=[];save('habits',habits);renderHabits()});
+function renderHistory(){$('#history').innerHTML=history.length?history.slice().reverse().map(x=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><span>${x.date}<small class="small" style="display:block">${x.waist?x.waist+' cm waist':'No waist entry'}</small></span><b>${x.weight} kg</b></div>`).join(''):'<p class="muted">No measurements saved yet.</p>';if(history.length)$('#homeWeight').textContent=history[history.length-1].weight+' kg';}
+$('#dateInput').value=new Date().toISOString().slice(0,10);
+$('#saveMeasurement').addEventListener('click',()=>{let w=Number($('#weightInput').value),wa=$('#waistInput').value,date=$('#dateInput').value;if(!w||w<30||w>250||!date){alert('Enter a valid weight and date.');return}history.push({weight:w,waist:wa?Number(wa):null,date});history=history.slice(-60);save('history',history);renderHistory();alert('Measurement saved on this device.');});
+renderWorkout();renderWeek();renderWater();renderHabits();renderHistory();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
